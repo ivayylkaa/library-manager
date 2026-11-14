@@ -28,7 +28,7 @@ public class LibraryItem {
 
     public void borrow() {
         if (isBorrowed) {
-            throw new IllegalStateException("Book is already borrowed");
+            throw new IllegalStateException("Item is already borrowed");
         }
 
         this.isBorrowed = true;
@@ -36,7 +36,7 @@ public class LibraryItem {
 
     public void giveBack() {
         if (!isBorrowed) {
-            throw new IllegalStateException("Book has not been borrowed");
+            throw new IllegalStateException("Item has not been borrowed");
         }
 
         this.isBorrowed = false;
