@@ -1,14 +1,20 @@
 # Library Manager
-A Java program to manage books, members and borrowing.
+A Java program to manage books, magazines, members and borrowing.
 
 # Progress
-- [x] Book class
-- [ ] Member class
-- [ ] Search for books
-- [ ] Save data in SQL database
+- [x] Book and Magazine classes
+- [x] Member class
+- [x] Search for books by title and author
+- [x] SQL Server database (tables and sample data)
+- [ ] SQL queries (borrowed and overdue items)
+- [ ] Connect Java to the database
 
 # How to run
+**Java**
 ```
 javac Main.java
 java Main
 ```
+
+**Database (SQL Server)**
+Run `database/schema.sql`, then `database/seed.sql`.
