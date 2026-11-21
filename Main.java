@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
         Book b1=new Book(1,"The Girl on the Train","Paula Hawkins","Thriller"); 
@@ -5,11 +7,20 @@ public class Main {
         Book b3=new Book(3,"The Book Thief","Markus Zusak","Historical Fiction");
         Book b4=new Book(4,"The Jungle Book","Rudyard Kipling","Children's Fiction");
         Book b5=new Book(5,"The Alchemist","Paulo Coelho","Fantasy");
+        Magazine m1=new Magazine(1,"Scientific American","Dr. Julian Thorne",4912);
+        ArrayList<LibraryItem> list=new ArrayList<>();
+        list.add(b1);
+        list.add(m1);
 
-      System.out.println(b1.toString());
-      b1.borrowBook();
-      System.out.println(b1.toString());  
-      b1.returnBook();
-      System.out.println(b1.toString());   
+        for(LibraryItem item:list){
+         System.out.println(item.toString());
+        }
+
+        b1.borrowBook();
+      try{
+        b1.borrowBook();
+      }catch(IllegalArgumentException e){
+        System.out.println(e.getMessage());
+      }
     }
 }
