@@ -22,22 +22,13 @@ CREATE TABLE items (
     issue_number INT
 );
 
-
--- Таблица items
-
--- id: първичен ключ, автоматично увеличаване
--- title, author: текст, задължителни
--- type: дали е книга или списание
--- genre: текст, само за книги (може да е празно)
--- issue_number: число, само за списания (може да е празно)
-
-
-
--- Таблица loans (заемания)
-
--- id: първичен ключ
--- item_id: външен ключ към items
--- member_id: външен ключ към members
--- borrow_date: дата, задължителна
--- due_date: до кога трябва да се върне
--- return_date: кога е върната. Ако е празно, книгата още е заета.
+CREATE TABLE loans(
+id INT IDENTITY(1,1) PRIMARY KEY,
+item_id INT NOT NULL,
+member_id INT NOT NULL,
+borrow_date DATE NOT NULL,
+due_date DATE NOT NULL,
+return_date DATE,
+FOREIGN KEY(item_id) REFERENCES items(id),
+FOREIGN KEY(member_id) REFERENCES members(id)
+);
