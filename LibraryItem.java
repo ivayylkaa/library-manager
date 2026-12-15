@@ -26,17 +26,17 @@ public class LibraryItem {
         return isBorrowed;
     }
 
-    public void borrowBook() {
+    public void borrow() {
         if (isBorrowed) {
-            throw new IllegalArgumentException("Book is already borrowed");
+            throw new IllegalStateException("Book is already borrowed");
         }
 
         this.isBorrowed = true;
     }
 
-    public void returnBook() {
+    public void giveBack() {
         if (!isBorrowed) {
-            throw new IllegalArgumentException("Book has not been borrowed");
+            throw new IllegalStateException("Book has not been borrowed");
         }
 
         this.isBorrowed = false;
